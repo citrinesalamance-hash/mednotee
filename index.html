@@ -660,6 +660,54 @@ html.phone .pane-edit{flex:1 1 0;min-height:0}
   .icons{display:none}
   .pane-list{width:260px}
 }
+/* iPad and other touch tablets */
+@media (pointer:coarse) and (min-width:761px){
+  #desktop{height:100dvh}
+  #win-main{left:8px!important;width:calc(100% - 16px)!important}
+  .icons{display:none}
+  .win:not(#win-main):not(#win-msg){max-width:calc(100vw - 24px);max-height:calc(100dvh - 28px)}
+  .win .tbtn{width:36px;height:32px;font-size:15px}
+  .toolbar .tbn,.toolbar button,.row2 button{min-height:38px}
+  .win button,.win select{touch-action:manipulation}
+  .win input,.win select,.win textarea{font-size:16px}
+}
+@media (pointer:coarse) and (min-width:761px) and (max-width:1100px){
+  #win-main{top:calc(env(safe-area-inset-top,0px) + 6px)!important;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--kb,0px) - 42px)!important}
+  #win-main .titlebar{height:38px;padding-top:7px}
+  .pane-task{width:154px;padding:6px}
+  .pane-list{width:218px;max-width:31vw}
+  .pane-list td{padding:6px 6px}
+  .side{display:none!important}
+  .pane-edit{padding:5px;gap:5px}
+  .row2{gap:5px}
+  #f-title{min-height:40px;font-size:17px}
+  #f-rot,#f-type,#f-tags{min-height:38px;font-size:16px}
+  .tabs{overflow-x:auto;flex-wrap:nowrap}
+  .tab{flex:none;min-height:38px;padding:8px 12px;touch-action:manipulation}
+  .otabs{min-height:36px}
+  .otab{min-height:34px;max-width:210px;font-size:14px;padding:5px 7px}
+  .edbar{gap:4px;padding:4px;max-height:122px;overflow:auto;overscroll-behavior:contain}
+  .edbar button,.edbar select{min-width:38px;height:38px;padding:0 8px;font-size:15px;touch-action:manipulation}
+  .edbar select{max-width:170px}
+  .edbar .sp{height:24px}
+  .editorwrap{min-height:180px}
+  .rich{font-size:16px;line-height:1.65;padding:14px 16px 30px}
+  .rich ul.tl li{min-height:32px;padding-left:30px}
+  .rich ul.tl li::before{font-size:20px}
+  .tablebar .btn{min-height:40px}
+  .win:not(#win-main):not(#win-msg){left:12px!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;width:calc(100% - 24px)!important;height:min(88dvh,900px)!important}
+  .win:not(#win-main) .titlebar{min-height:40px}
+  .win:not(#win-main) .wbody{overflow:auto}
+  .dlg>.btns .btn,.wbody .btns>.btn{min-height:42px}
+}
+@media (pointer:coarse) and (min-width:1101px) and (max-width:1400px){
+  #win-main{top:calc(env(safe-area-inset-top,0px) + 8px)!important;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--kb,0px) - 42px)!important}
+  .pane-task{width:190px}
+  .pane-list{width:270px}
+  .edbar{gap:3px;padding:4px}
+  .edbar button,.edbar select{min-height:36px;touch-action:manipulation}
+  .rich{font-size:16px}
+}
 
 #ed{position:relative}
 
@@ -4127,6 +4175,11 @@ function suggestPhone(){
   msgBox({icon:'📱',title:'โหมดมือถือ',text:'ดูเหมือนคุณใช้โทรศัพท์อยู่\nเปลี่ยนเป็นโหมดเรียบง่าย (พิมพ์ วางรูป แก้ไข) ที่ใช้ง่ายกว่าบนจอเล็กไหม?\n(สลับกลับได้จากเมนู ⋯)',buttons:[{label:'เปลี่ยนเลย',cb:goPhone},{label:'ไว้ก่อน'}]});
 }
 if(PHONE) initPhone();
+if(!PHONE&&window.visualViewport&&window.matchMedia('(pointer:coarse)').matches){
+  const root=document.documentElement,vv=window.visualViewport;
+  const updateTouchViewport=()=>{const kb=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);root.style.setProperty('--kb',kb+'px');};
+  vv.addEventListener('resize',updateTouchViewport);vv.addEventListener('scroll',updateTouchViewport);updateTouchViewport();
+}
 
 
 /* ================= Candles: light one for every finished note / reviewed cards ================= */
