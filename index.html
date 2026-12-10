@@ -672,7 +672,7 @@ html.phone .pane-edit{flex:1 1 0;min-height:0}
   .win input,.win select,.win textarea{font-size:16px}
 }
 @media (pointer:coarse) and (min-width:761px) and (max-width:1100px){
-  #win-main{top:calc(env(safe-area-inset-top,0px) + 6px)!important;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--kb,0px) - 42px)!important}
+  #win-main{top:calc(env(safe-area-inset-top,0px) + 6px)!important;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 42px)!important}
   #win-main .titlebar{height:38px;padding-top:7px}
   .pane-task{width:154px;padding:6px}
   .pane-list{width:218px;max-width:31vw}
@@ -701,7 +701,7 @@ html.phone .pane-edit{flex:1 1 0;min-height:0}
   .dlg>.btns .btn,.wbody .btns>.btn{min-height:42px}
 }
 @media (pointer:coarse) and (min-width:1101px) and (max-width:1400px){
-  #win-main{top:calc(env(safe-area-inset-top,0px) + 8px)!important;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--kb,0px) - 42px)!important}
+  #win-main{top:calc(env(safe-area-inset-top,0px) + 8px)!important;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 42px)!important}
   .pane-task{width:190px}
   .pane-list{width:270px}
   .edbar{gap:3px;padding:4px}
@@ -4175,11 +4175,6 @@ function suggestPhone(){
   msgBox({icon:'📱',title:'โหมดมือถือ',text:'ดูเหมือนคุณใช้โทรศัพท์อยู่\nเปลี่ยนเป็นโหมดเรียบง่าย (พิมพ์ วางรูป แก้ไข) ที่ใช้ง่ายกว่าบนจอเล็กไหม?\n(สลับกลับได้จากเมนู ⋯)',buttons:[{label:'เปลี่ยนเลย',cb:goPhone},{label:'ไว้ก่อน'}]});
 }
 if(PHONE) initPhone();
-if(!PHONE&&window.visualViewport&&window.matchMedia('(pointer:coarse)').matches){
-  const root=document.documentElement,vv=window.visualViewport;
-  const updateTouchViewport=()=>{const kb=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);root.style.setProperty('--kb',kb+'px');};
-  vv.addEventListener('resize',updateTouchViewport);vv.addEventListener('scroll',updateTouchViewport);updateTouchViewport();
-}
 
 
 /* ================= Candles: light one for every finished note / reviewed cards ================= */
